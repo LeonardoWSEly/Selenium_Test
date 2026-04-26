@@ -1,0 +1,25 @@
+import sqlite3
+from flask import Flask
+
+app = Flask(__name__)
+
+def init_db():
+
+    conn = sqlite3.connect('database.db')
+    cursor = conn.cursor()
+    
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS users (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL,
+            password TEXT NOT NULL
+        )
+    ''')
+    
+
+    cursor.execute("INSERT OR IGNORE INTO users (id, username, password) VALUES (1, 'admin', 'admin')")
+    
+    conn.commit()
+    conn.close()
+
+init_db()
